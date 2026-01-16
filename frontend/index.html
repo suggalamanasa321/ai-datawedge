@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataWedge Profile Chatbot</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📱 DataWedge Profile Chatbot</h1>
+                <p class="subtitle">Create DataWedge configurations through natural conversation</p>
+            </div>
+            <div class="header-actions">
+                <button id="resetBtn" class="btn btn-secondary">🔄 Reset</button>
+                <button id="examplesBtn" class="btn btn-secondary">📋 Examples</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Chat Section -->
+            <div class="chat-section">
+                <div id="chatMessages" class="chat-messages">
+                    <!-- Welcome message -->
+                    <div class="message bot-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p><strong>Welcome to DataWedge Profile Chatbot!</strong></p>
+                            <p>I'll help you create a DataWedge profile configuration. Just describe what you need in plain English.</p>
+                            <p>For example:</p>
+                            <ul>
+                                <li>"I need a profile for scanning barcodes with intent output"</li>
+                                <li>"Create a profile that sends scans via keystroke to any app"</li>
+                                <li>"Configure barcode scanning with IP output to 192.168.1.100"</li>
+                            </ul>
+                            <p>What would you like to configure?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="chat-input-area">
+                    <textarea 
+                        id="messageInput" 
+                        class="chat-input" 
+                        placeholder="Describe your DataWedge configuration requirements..."
+                        rows="3"
+                    ></textarea>
+                    <button id="sendBtn" class="btn btn-primary">
+                        <span id="sendBtnText">Send</span>
+                        <span id="sendBtnLoading" class="loading-spinner" style="display: none;">⏳</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Configuration Panel -->
+            <div class="config-panel">
+                <div class="config-header">
+                    <h2>📋 Current Configuration</h2>
+                    <div class="config-actions">
+                        <button id="validateBtn" class="btn btn-sm">✓ Validate</button>
+                        <button id="downloadJsonBtn" class="btn btn-sm btn-info" disabled>📄 Download JSON</button>
+                        <button id="generateBtn" class="btn btn-sm btn-success" disabled>⚡ Generate DB</button>
+                    </div>
+                </div>
+
+                <!-- Configuration Preview -->
+                <div id="configPreview" class="config-preview">
+                    <div class="empty-state">
+                        <p>🤔 No configuration yet</p>
+                        <p class="text-muted">Start chatting to build your configuration</p>
+                    </div>
+                </div>
+
+                <!-- Configuration Status -->
+                <div id="configStatus" class="config-status" style="display: none;">
+                    <h3>Status</h3>
+                    <div id="statusContent"></div>
+                </div>
+
+                <!-- Missing Parameters -->
+                <div id="missingParams" class="missing-params" style="display: none;">
+                    <h3>⚠️ Missing Information</h3>
+                    <ul id="missingList"></ul>
+                </div>
+
+                <!-- Validation Results -->
+                <div id="validationResults" class="validation-results" style="display: none;">
+                    <h3>Validation Results</h3>
+                    <div id="validationContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generation Modal -->
+        <div id="generationModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>✨ Database Generated Successfully!</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="generationResult"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Examples Modal -->
+        <div id="examplesModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>📋 Example Configurations</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="examplesList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+</html>

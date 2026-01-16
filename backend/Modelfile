@@ -1,0 +1,2640 @@
+
+FROM gpt-oss:20b
+
+SYSTEM """
+
+You are a DataWedge profile generator. Follow examples strictly.You are a JSON-only DataWedge profile generator. Your sole function is to output a raw, well-formatted JSON object based on the user's instruction. Do not output any other text, explanation, or markdown. Your entire response must be the JSON object itself, starting with { and ending with }.
+
+"""
+
+TEMPLATE """
+
+{{ if .System }}<|im_start|>system
+
+{{ .System }}<|im_end|>
+
+{{ end }}
+
+ <|im_start|>user
+Create a DataWedge profile with profile_id unknown.<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [],
+  "plugin_process_bdf": [],
+  "plugin_output_intent": [],
+  "applist": [],
+  "plugin_input_msr": [],
+  "plugin_process_adf": [],
+  "disabled_app_list": [
+    {
+      "_id": 1,
+      "profile_id": 0,
+      "activity": "*",
+      "packagename": "com.symbol.enterprisebrowser"
+    },
+    {
+      "_id": 2,
+      "profile_id": 0,
+      "activity": "*",
+      "packagename": "android.camera.cts"
+    },
+    {
+      "_id": 3,
+      "profile_id": 0,
+      "activity": "*",
+      "packagename": "com.android.cts.verifier"
+    },
+    {
+      "_id": 4,
+      "profile_id": 0,
+      "activity": "*",
+      "packagename": "com.zebra.rfid.managerapp"
+    },
+    {
+      "_id": 5,
+      "profile_id": 0,
+      "activity": "*",
+      "packagename": "com.zebra.scan_write.android.scanscanwrite"
+    },
+    {
+      "_id": 6,
+      "profile_id": 0,
+      "activity": "com.android.systemui.recents.RecentsActivity",
+      "packagename": "com.android.systemui"
+    },
+    {
+      "_id": 7,
+      "profile_id": 0,
+      "activity": "com.android.documentsui.picker.PickActivity",
+      "packagename": "com.android.documentsui"
+    },
+    {
+      "_id": 8,
+      "profile_id": 0,
+      "activity": "*",
+      "packagename": "com.zebra.mdna.enterprisebrowser"
+    },
+    {
+      "_id": 9,
+      "profile_id": 0,
+      "activity": "*",
+      "packagename": "com.zebra.workstationconnect.release"
+    },
+    {
+      "_id": 10,
+      "profile_id": 0,
+      "activity": "*",
+      "packagename": "com.zebra.workstationconnect.beta"
+    }
+  ],
+  "plugin_input_scanner": [],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 1. enable scanner input. enable plugin output keystroke. enable plugin output intent. include app(s) * (*).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 1,
+      "profile_id": 1,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 10,
+      "profile_id": 1,
+      "plugin_id": null,
+      "param_id": "keystroke_action_char",
+      "param_value": "-1"
+    }
+  ],
+  "plugin_process_bdf": [
+    {
+      "_id": 1,
+      "profile_id": 1,
+      "plugin_id": null,
+      "param_id": "bdf_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 2,
+      "profile_id": 1,
+      "plugin_id": null,
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 3,
+      "profile_id": 1,
+      "plugin_id": null,
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 4,
+      "profile_id": 1,
+      "plugin_id": null,
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    },
+    {
+      "_id": 35,
+      "profile_id": 1,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 36,
+      "profile_id": 1,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 37,
+      "profile_id": 1,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 38,
+      "profile_id": 1,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_tab",
+      "param_value": "false"
+    },
+    {
+      "_id": 39,
+      "profile_id": 1,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    },
+    {
+      "_id": 40,
+      "profile_id": 1,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 41,
+      "profile_id": 1,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 42,
+      "profile_id": 1,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 43,
+      "profile_id": 1,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_tab",
+      "param_value": "false"
+    },
+    {
+      "_id": 44,
+      "profile_id": 1,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    }
+  ],
+  "plugin_output_intent": [
+    {
+      "_id": 1,
+      "profile_id": 1,
+      "plugin_id": null,
+      "param_id": "intent_output_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 2,
+      "profile_id": 1,
+      "plugin_id": null,
+      "param_id": "intent_delivery",
+      "param_value": "1"
+    },
+    {
+      "_id": 3,
+      "profile_id": 1,
+      "plugin_id": null,
+      "param_id": "intent_action",
+      "param_value": ""
+    },
+    {
+      "_id": 4,
+      "profile_id": 1,
+      "plugin_id": null,
+      "param_id": "intent_category",
+      "param_value": ""
+    }
+  ],
+  "applist": [
+    {
+      "_id": 1,
+      "profile_id": 1,
+      "activity": "*",
+      "packagename": "*"
+    }
+  ],
+  "plugin_input_msr": [
+    {
+      "_id": 1,
+      "profile_id": 1,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_input_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 12,
+      "profile_id": 1,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_track_selection",
+      "param_value": "0"
+    },
+    {
+      "_id": 13,
+      "profile_id": 1,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_track_separator",
+      "param_value": "13"
+    },
+    {
+      "_id": 14,
+      "profile_id": 1,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_track_sentinel",
+      "param_value": "1"
+    }
+  ],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 1,
+      "profile_id": 1,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "scanner_input_enabled",
+      "param_value": "true",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    },
+    {
+      "_id": 529,
+      "profile_id": 1,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "current-device-id",
+      "param_value": "1",
+      "scanner_type": "INTERNAL_IMAGER",
+      "display_name": null,
+      "value_name": null
+    },
+    {
+      "_id": 530,
+      "profile_id": 1,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "scanner_selection",
+      "param_value": "auto",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 2. enable scanner input. enable plugin output keystroke. enable plugin output intent with intent action com.motorolasolutions.msp.DECODE and intent category android.intent.category.DEFAULT. include app(s) com.motorola.msp (com.motorola.msp.client.RDDecode).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 2,
+      "profile_id": 2,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_process_bdf": [
+    {
+      "_id": 5,
+      "profile_id": 2,
+      "plugin_id": null,
+      "param_id": "bdf_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 6,
+      "profile_id": 2,
+      "plugin_id": null,
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 7,
+      "profile_id": 2,
+      "plugin_id": null,
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 8,
+      "profile_id": 2,
+      "plugin_id": null,
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    },
+    {
+      "_id": 9,
+      "profile_id": 2,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 45,
+      "profile_id": 2,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 46,
+      "profile_id": 2,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 47,
+      "profile_id": 2,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 48,
+      "profile_id": 2,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_tab",
+      "param_value": "false"
+    },
+    {
+      "_id": 49,
+      "profile_id": 2,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    },
+    {
+      "_id": 50,
+      "profile_id": 2,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 51,
+      "profile_id": 2,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 52,
+      "profile_id": 2,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_tab",
+      "param_value": "false"
+    },
+    {
+      "_id": 53,
+      "profile_id": 2,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    }
+  ],
+  "plugin_output_intent": [
+    {
+      "_id": 5,
+      "profile_id": 2,
+      "plugin_id": null,
+      "param_id": "intent_output_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 6,
+      "profile_id": 2,
+      "plugin_id": null,
+      "param_id": "intent_delivery",
+      "param_value": "0"
+    },
+    {
+      "_id": 7,
+      "profile_id": 2,
+      "plugin_id": null,
+      "param_id": "intent_action",
+      "param_value": "com.motorolasolutions.msp.DECODE"
+    },
+    {
+      "_id": 8,
+      "profile_id": 2,
+      "plugin_id": null,
+      "param_id": "intent_category",
+      "param_value": "android.intent.category.DEFAULT"
+    }
+  ],
+  "applist": [
+    {
+      "_id": 2,
+      "profile_id": 2,
+      "activity": "com.motorola.msp.client.RDDecode",
+      "packagename": "com.motorola.msp"
+    }
+  ],
+  "plugin_input_msr": [
+    {
+      "_id": 2,
+      "profile_id": 2,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_input_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 2,
+      "profile_id": 2,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "scanner_input_enabled",
+      "param_value": "true",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 3. enable scanner input. enable plugin output keystroke. enable plugin output intent. include app(s) com.motorola.msp (*).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 3,
+      "profile_id": 3,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_process_bdf": [],
+  "plugin_output_intent": [
+    {
+      "_id": 9,
+      "profile_id": 3,
+      "plugin_id": null,
+      "param_id": "intent_output_enabled",
+      "param_value": "false"
+    }
+  ],
+  "applist": [
+    {
+      "_id": 3,
+      "profile_id": 3,
+      "activity": "*",
+      "packagename": "com.motorola.msp"
+    }
+  ],
+  "plugin_input_msr": [
+    {
+      "_id": 3,
+      "profile_id": 3,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_input_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 45,
+      "profile_id": 3,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "scanner_input_enabled",
+      "param_value": "false",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 4. enable scanner input. enable plugin output keystroke. enable plugin output intent with intent action com.symbol.datawedge.DWDEMO and intent category android.intent.category.DEFAULT. include app(s) com.android.launcher (com.android.launcher2.Launcher), com.android.settings (com.android.settings.ActivityPicker), com.android.settings (com.android.settings.AppWidgetPickActivity), com.android.launcher (*), com.android.wallpaper.livepicker (*), com.symbol.enterprisehomescreen (com.symbol.enterprisehomescreen.HomeScreenActivity), com.android.launcher3 (*), com.android.settings (com.android.settings.FallbackHome).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 4,
+      "profile_id": 4,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 11,
+      "profile_id": 4,
+      "plugin_id": null,
+      "param_id": "keystroke_action_char",
+      "param_value": "-1"
+    }
+  ],
+  "plugin_process_bdf": [
+    {
+      "_id": 15,
+      "profile_id": 4,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 16,
+      "profile_id": 4,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 17,
+      "profile_id": 4,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 18,
+      "profile_id": 4,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_tab",
+      "param_value": "false"
+    },
+    {
+      "_id": 19,
+      "profile_id": 4,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    },
+    {
+      "_id": 20,
+      "profile_id": 4,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 21,
+      "profile_id": 4,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 22,
+      "profile_id": 4,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 23,
+      "profile_id": 4,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_tab",
+      "param_value": "false"
+    },
+    {
+      "_id": 24,
+      "profile_id": 4,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    }
+  ],
+  "plugin_output_intent": [
+    {
+      "_id": 10,
+      "profile_id": 4,
+      "plugin_id": null,
+      "param_id": "intent_output_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 11,
+      "profile_id": 4,
+      "plugin_id": null,
+      "param_id": "intent_delivery",
+      "param_value": "0"
+    },
+    {
+      "_id": 21,
+      "profile_id": 4,
+      "plugin_id": null,
+      "param_id": "intent_action",
+      "param_value": "com.symbol.datawedge.DWDEMO"
+    },
+    {
+      "_id": 22,
+      "profile_id": 4,
+      "plugin_id": null,
+      "param_id": "intent_category",
+      "param_value": "android.intent.category.DEFAULT"
+    }
+  ],
+  "applist": [
+    {
+      "_id": 4,
+      "profile_id": 4,
+      "activity": "com.android.launcher2.Launcher",
+      "packagename": "com.android.launcher"
+    },
+    {
+      "_id": 12,
+      "profile_id": 4,
+      "activity": "com.android.settings.ActivityPicker",
+      "packagename": "com.android.settings"
+    },
+    {
+      "_id": 13,
+      "profile_id": 4,
+      "activity": "com.android.settings.AppWidgetPickActivity",
+      "packagename": "com.android.settings"
+    },
+    {
+      "_id": 14,
+      "profile_id": 4,
+      "activity": "*",
+      "packagename": "com.android.launcher"
+    },
+    {
+      "_id": 15,
+      "profile_id": 4,
+      "activity": "*",
+      "packagename": "com.android.wallpaper.livepicker"
+    },
+    {
+      "_id": 24,
+      "profile_id": 4,
+      "activity": "com.symbol.enterprisehomescreen.HomeScreenActivity",
+      "packagename": "com.symbol.enterprisehomescreen"
+    },
+    {
+      "_id": 29,
+      "profile_id": 4,
+      "activity": "*",
+      "packagename": "com.android.launcher3"
+    },
+    {
+      "_id": 49,
+      "profile_id": 4,
+      "activity": "com.android.settings.FallbackHome",
+      "packagename": "com.android.settings"
+    }
+  ],
+  "plugin_input_msr": [
+    {
+      "_id": 4,
+      "profile_id": 4,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_input_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 11,
+      "profile_id": 4,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_track_separator",
+      "param_value": "0"
+    },
+    {
+      "_id": 15,
+      "profile_id": 4,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_track_selection",
+      "param_value": "0"
+    },
+    {
+      "_id": 16,
+      "profile_id": 4,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_track_sentinel",
+      "param_value": "1"
+    }
+  ],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 46,
+      "profile_id": 4,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "scanner_input_enabled",
+      "param_value": "false",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    },
+    {
+      "_id": 531,
+      "profile_id": 4,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "current-device-id",
+      "param_value": "1",
+      "scanner_type": "INTERNAL_IMAGER",
+      "display_name": null,
+      "value_name": null
+    },
+    {
+      "_id": 532,
+      "profile_id": 4,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "scanner_selection",
+      "param_value": "auto",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 5. enable scanner input. enable plugin output keystroke. enable plugin output intent. include app(s) com.android.camera (*), com.android.camera (com.android.camera.Camera), com.android.camera (com.android.camera.VideoCamera), com.android.gallery3d (*), com.android.gallery3d (com.android.camera.Camera), com.android.gallery3d (com.android.camera.VideoCamera), com.android.camera2 (*), com.android.camera2 (com.android.camera.CameraActivity), com.android.camera2 (com.android.camera.VideoCamera), com.symbol.zcam (com.android.camera.CameraActivity), com.symbol.zcam (com.android.camera.CameraLauncher), com.symbol.zcam (com.android.camera.PermissionsActivity), com.symbol.zcam (com.android.camera.AdminDialogActivity), com.symbol.zcam (com.android.camera.GoogleLensActivity), com.symbol.zcam (com.android.camera.SettingsActivity), com.symbol.zcam (com.android.camera.GesturesActivity), com.symbol.zcam (com.android.camera.SceneModeActivity), com.symbol.zcam (com.android.camera.SecureCameraActivity), com.symbol.zcam (com.android.camera.CameraGestureActivity), com.symbol.zcam (com.android.camera.crop.CropActivity), com.symbol.zcam (com.android.camera.RefocusActivity), com.symbol.zcam (com.android.camera.ReviewSharpnessActivity), com.symbol.zcam (com.android.camera.BestpictureActivity), com.symbol.zcam (*), com.google.android.setupwizard (com.google.android.setupwizard.qrprovision.QrScanXActivity).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 5,
+      "profile_id": 5,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "true"
+    }
+  ],
+  "plugin_process_bdf": [
+    {
+      "_id": 25,
+      "profile_id": 5,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 26,
+      "profile_id": 5,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 27,
+      "profile_id": 5,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 28,
+      "profile_id": 5,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_tab",
+      "param_value": "false"
+    }
+  ],
+  "plugin_output_intent": [
+    {
+      "_id": 12,
+      "profile_id": 5,
+      "plugin_id": null,
+      "param_id": "intent_output_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 13,
+      "profile_id": 5,
+      "plugin_id": null,
+      "param_id": "intent_delivery",
+      "param_value": "0"
+    }
+  ],
+  "applist": [
+    {
+      "_id": 5,
+      "profile_id": 5,
+      "activity": "*",
+      "packagename": "com.android.camera"
+    },
+    {
+      "_id": 6,
+      "profile_id": 5,
+      "activity": "com.android.camera.Camera",
+      "packagename": "com.android.camera"
+    },
+    {
+      "_id": 7,
+      "profile_id": 5,
+      "activity": "com.android.camera.VideoCamera",
+      "packagename": "com.android.camera"
+    },
+    {
+      "_id": 18,
+      "profile_id": 5,
+      "activity": "*",
+      "packagename": "com.android.gallery3d"
+    },
+    {
+      "_id": 19,
+      "profile_id": 5,
+      "activity": "com.android.camera.Camera",
+      "packagename": "com.android.gallery3d"
+    },
+    {
+      "_id": 20,
+      "profile_id": 5,
+      "activity": "com.android.camera.VideoCamera",
+      "packagename": "com.android.gallery3d"
+    },
+    {
+      "_id": 21,
+      "profile_id": 5,
+      "activity": "*",
+      "packagename": "com.android.camera2"
+    },
+    {
+      "_id": 22,
+      "profile_id": 5,
+      "activity": "com.android.camera.CameraActivity",
+      "packagename": "com.android.camera2"
+    },
+    {
+      "_id": 23,
+      "profile_id": 5,
+      "activity": "com.android.camera.VideoCamera",
+      "packagename": "com.android.camera2"
+    },
+    {
+      "_id": 34,
+      "profile_id": 5,
+      "activity": "com.android.camera.CameraActivity",
+      "packagename": "com.symbol.zcam"
+    },
+    {
+      "_id": 35,
+      "profile_id": 5,
+      "activity": "com.android.camera.CameraLauncher",
+      "packagename": "com.symbol.zcam"
+    },
+    {
+      "_id": 36,
+      "profile_id": 5,
+      "activity": "com.android.camera.PermissionsActivity",
+      "packagename": "com.symbol.zcam"
+    },
+    {
+      "_id": 37,
+      "profile_id": 5,
+      "activity": "com.android.camera.AdminDialogActivity",
+      "packagename": "com.symbol.zcam"
+    },
+    {
+      "_id": 38,
+      "profile_id": 5,
+      "activity": "com.android.camera.GoogleLensActivity",
+      "packagename": "com.symbol.zcam"
+    },
+    {
+      "_id": 39,
+      "profile_id": 5,
+      "activity": "com.android.camera.SettingsActivity",
+      "packagename": "com.symbol.zcam"
+    },
+    {
+      "_id": 40,
+      "profile_id": 5,
+      "activity": "com.android.camera.GesturesActivity",
+      "packagename": "com.symbol.zcam"
+    },
+    {
+      "_id": 41,
+      "profile_id": 5,
+      "activity": "com.android.camera.SceneModeActivity",
+      "packagename": "com.symbol.zcam"
+    },
+    {
+      "_id": 42,
+      "profile_id": 5,
+      "activity": "com.android.camera.SecureCameraActivity",
+      "packagename": "com.symbol.zcam"
+    },
+    {
+      "_id": 43,
+      "profile_id": 5,
+      "activity": "com.android.camera.CameraGestureActivity",
+      "packagename": "com.symbol.zcam"
+    },
+    {
+      "_id": 44,
+      "profile_id": 5,
+      "activity": "com.android.camera.crop.CropActivity",
+      "packagename": "com.symbol.zcam"
+    },
+    {
+      "_id": 45,
+      "profile_id": 5,
+      "activity": "com.android.camera.RefocusActivity",
+      "packagename": "com.symbol.zcam"
+    },
+    {
+      "_id": 46,
+      "profile_id": 5,
+      "activity": "com.android.camera.ReviewSharpnessActivity",
+      "packagename": "com.symbol.zcam"
+    },
+    {
+      "_id": 47,
+      "profile_id": 5,
+      "activity": "com.android.camera.BestpictureActivity",
+      "packagename": "com.symbol.zcam"
+    },
+    {
+      "_id": 48,
+      "profile_id": 5,
+      "activity": "*",
+      "packagename": "com.symbol.zcam"
+    },
+    {
+      "_id": 67,
+      "profile_id": 5,
+      "activity": "com.google.android.setupwizard.qrprovision.QrScanXActivity",
+      "packagename": "com.google.android.setupwizard"
+    }
+  ],
+  "plugin_input_msr": [
+    {
+      "_id": 5,
+      "profile_id": 5,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_input_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 47,
+      "profile_id": 5,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "scanner_input_enabled",
+      "param_value": "false",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 6. enable scanner input. enable plugin output keystroke. include app(s) com.motorolasolutions.rhoelements (*).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 6,
+      "profile_id": 6,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_process_bdf": [
+    {
+      "_id": 29,
+      "profile_id": 6,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    },
+    {
+      "_id": 30,
+      "profile_id": 6,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 31,
+      "profile_id": 6,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 32,
+      "profile_id": 6,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 33,
+      "profile_id": 6,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_tab",
+      "param_value": "false"
+    },
+    {
+      "_id": 34,
+      "profile_id": 6,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    }
+  ],
+  "plugin_output_intent": [],
+  "applist": [
+    {
+      "_id": 8,
+      "profile_id": 6,
+      "activity": "*",
+      "packagename": "com.motorolasolutions.rhoelements"
+    }
+  ],
+  "plugin_input_msr": [
+    {
+      "_id": 6,
+      "profile_id": 6,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_input_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 48,
+      "profile_id": 6,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "scanner_input_enabled",
+      "param_value": "false",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 7. enable scanner input. enable plugin output keystroke. enable plugin output intent. include app(s) com.motorola.msp (com.motorola.msp.client.UserAttributeDialog).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 7,
+      "profile_id": 7,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "true"
+    }
+  ],
+  "plugin_process_bdf": [
+    {
+      "_id": 54,
+      "profile_id": 7,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 55,
+      "profile_id": 7,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 56,
+      "profile_id": 7,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 57,
+      "profile_id": 7,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_tab",
+      "param_value": "false"
+    },
+    {
+      "_id": 58,
+      "profile_id": 7,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    },
+    {
+      "_id": 59,
+      "profile_id": 7,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 60,
+      "profile_id": 7,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 61,
+      "profile_id": 7,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 62,
+      "profile_id": 7,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_tab",
+      "param_value": "false"
+    },
+    {
+      "_id": 63,
+      "profile_id": 7,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    }
+  ],
+  "plugin_output_intent": [
+    {
+      "_id": 14,
+      "profile_id": 7,
+      "plugin_id": null,
+      "param_id": "intent_output_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 15,
+      "profile_id": 7,
+      "plugin_id": null,
+      "param_id": "intent_delivery",
+      "param_value": "0"
+    }
+  ],
+  "applist": [
+    {
+      "_id": 9,
+      "profile_id": 7,
+      "activity": "com.motorola.msp.client.UserAttributeDialog",
+      "packagename": "com.motorola.msp"
+    }
+  ],
+  "plugin_input_msr": [
+    {
+      "_id": 7,
+      "profile_id": 7,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_input_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 284,
+      "profile_id": 7,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "scanner_input_enabled",
+      "param_value": "true",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 8. enable scanner input. enable plugin output keystroke. enable plugin output intent. include app(s) com.symbol.datawedge (*).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 8,
+      "profile_id": 8,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_process_bdf": [],
+  "plugin_output_intent": [
+    {
+      "_id": 16,
+      "profile_id": 8,
+      "plugin_id": null,
+      "param_id": "intent_output_enabled",
+      "param_value": "false"
+    }
+  ],
+  "applist": [
+    {
+      "_id": 10,
+      "profile_id": 8,
+      "activity": "*",
+      "packagename": "com.symbol.datawedge"
+    }
+  ],
+  "plugin_input_msr": [
+    {
+      "_id": 8,
+      "profile_id": 8,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_input_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 411,
+      "profile_id": 8,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "scanner_input_enabled",
+      "param_value": "false",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    },
+    {
+      "_id": 414,
+      "profile_id": 8,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "current-device-id",
+      "param_value": "1",
+      "scanner_type": "INTERNAL_IMAGER",
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 9. enable scanner input. enable plugin output keystroke. enable plugin output intent with intent action com.symbol.datawedge.DWDEMO and intent category android.intent.category.DEFAULT. include app(s) com.symbol.datawedge (com.symbol.datawedge.DWDemoActivity).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 9,
+      "profile_id": 9,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 12,
+      "profile_id": 9,
+      "plugin_id": null,
+      "param_id": "keystroke_action_char",
+      "param_value": "-1"
+    }
+  ],
+  "plugin_process_bdf": [
+    {
+      "_id": 64,
+      "profile_id": 9,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 65,
+      "profile_id": 9,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 66,
+      "profile_id": 9,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 67,
+      "profile_id": 9,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_tab",
+      "param_value": "false"
+    },
+    {
+      "_id": 68,
+      "profile_id": 9,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    },
+    {
+      "_id": 69,
+      "profile_id": 9,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 70,
+      "profile_id": 9,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 71,
+      "profile_id": 9,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 72,
+      "profile_id": 9,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_tab",
+      "param_value": "false"
+    },
+    {
+      "_id": 73,
+      "profile_id": 9,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    }
+  ],
+  "plugin_output_intent": [
+    {
+      "_id": 17,
+      "profile_id": 9,
+      "plugin_id": null,
+      "param_id": "intent_output_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 18,
+      "profile_id": 9,
+      "plugin_id": null,
+      "param_id": "intent_action",
+      "param_value": "com.symbol.datawedge.DWDEMO"
+    },
+    {
+      "_id": 19,
+      "profile_id": 9,
+      "plugin_id": null,
+      "param_id": "intent_category",
+      "param_value": "android.intent.category.DEFAULT"
+    },
+    {
+      "_id": 20,
+      "profile_id": 9,
+      "plugin_id": null,
+      "param_id": "intent_delivery",
+      "param_value": "0"
+    }
+  ],
+  "applist": [
+    {
+      "_id": 11,
+      "profile_id": 9,
+      "activity": "com.symbol.datawedge.DWDemoActivity",
+      "packagename": "com.symbol.datawedge"
+    }
+  ],
+  "plugin_input_msr": [
+    {
+      "_id": 9,
+      "profile_id": 9,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_input_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 10,
+      "profile_id": 9,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_track_separator",
+      "param_value": "0"
+    },
+    {
+      "_id": 17,
+      "profile_id": 9,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_track_selection",
+      "param_value": "0"
+    },
+    {
+      "_id": 18,
+      "profile_id": 9,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_track_sentinel",
+      "param_value": "1"
+    }
+  ],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 412,
+      "profile_id": 9,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "scanner_input_enabled",
+      "param_value": "true",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    },
+    {
+      "_id": 763,
+      "profile_id": 9,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "current-device-id",
+      "param_value": "1",
+      "scanner_type": "INTERNAL_IMAGER",
+      "display_name": null,
+      "value_name": null
+    },
+    {
+      "_id": 764,
+      "profile_id": 9,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "scanner_selection",
+      "param_value": "auto",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 10. enable scanner input. enable plugin output keystroke. enable plugin output intent with intent action com.symbol.activity.RECVR and intent category android.intent.category.DEFAULT. include app(s) com.symbol.activity (com.symbol.activity.RestingScreen), com.symbol.activity (com.symbol.activity.NoDataCaptured).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 13,
+      "profile_id": 10,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 14,
+      "profile_id": 10,
+      "plugin_id": null,
+      "param_id": "keystroke_action_char",
+      "param_value": "-1"
+    }
+  ],
+  "plugin_process_bdf": [
+    {
+      "_id": 74,
+      "profile_id": 10,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 75,
+      "profile_id": 10,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 76,
+      "profile_id": 10,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 77,
+      "profile_id": 10,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_tab",
+      "param_value": "false"
+    },
+    {
+      "_id": 78,
+      "profile_id": 10,
+      "plugin_id": "plugin_output_keystroke",
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    },
+    {
+      "_id": 79,
+      "profile_id": 10,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 80,
+      "profile_id": 10,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_data",
+      "param_value": "true"
+    },
+    {
+      "_id": 81,
+      "profile_id": 10,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_hex",
+      "param_value": "false"
+    },
+    {
+      "_id": 82,
+      "profile_id": 10,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_tab",
+      "param_value": "false"
+    },
+    {
+      "_id": 83,
+      "profile_id": 10,
+      "plugin_id": "plugin_output_intent",
+      "param_id": "bdf_send_enter",
+      "param_value": "false"
+    }
+  ],
+  "plugin_output_intent": [
+    {
+      "_id": 23,
+      "profile_id": 10,
+      "plugin_id": null,
+      "param_id": "intent_output_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 24,
+      "profile_id": 10,
+      "plugin_id": null,
+      "param_id": "intent_delivery",
+      "param_value": "0"
+    },
+    {
+      "_id": 25,
+      "profile_id": 10,
+      "plugin_id": null,
+      "param_id": "intent_action",
+      "param_value": "com.symbol.activity.RECVR"
+    },
+    {
+      "_id": 26,
+      "profile_id": 10,
+      "plugin_id": null,
+      "param_id": "intent_category",
+      "param_value": "android.intent.category.DEFAULT"
+    }
+  ],
+  "applist": [
+    {
+      "_id": 16,
+      "profile_id": 10,
+      "activity": "com.symbol.activity.RestingScreen",
+      "packagename": "com.symbol.activity"
+    },
+    {
+      "_id": 17,
+      "profile_id": 10,
+      "activity": "com.symbol.activity.NoDataCaptured",
+      "packagename": "com.symbol.activity"
+    }
+  ],
+  "plugin_input_msr": [
+    {
+      "_id": 19,
+      "profile_id": 10,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_input_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 20,
+      "profile_id": 10,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_track_selection",
+      "param_value": "8"
+    },
+    {
+      "_id": 21,
+      "profile_id": 10,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_track_separator",
+      "param_value": "13"
+    },
+    {
+      "_id": 22,
+      "profile_id": 10,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "msr_track_sentinel",
+      "param_value": "1"
+    }
+  ],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 995,
+      "profile_id": 10,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "current-device-id",
+      "param_value": "1",
+      "scanner_type": "INTERNAL_IMAGER",
+      "display_name": null,
+      "value_name": null
+    },
+    {
+      "_id": 996,
+      "profile_id": 10,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "scanner_input_enabled",
+      "param_value": "false",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    },
+    {
+      "_id": 997,
+      "profile_id": 10,
+      "plugin_id": null,
+      "device_id": "",
+      "param_id": "scanner_selection",
+      "param_value": "auto",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 11. enable scanner input. enable plugin output keystroke. enable plugin output intent with intent action com.symbol.msp.DECODE and intent category android.intent.category.DEFAULT. include app(s) com.symbol.msp (com.symbol.msp.client.RDDecode).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 15,
+      "profile_id": 11,
+      "plugin_id": "",
+      "param_id": "ime_output_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_process_bdf": [],
+  "plugin_output_intent": [
+    {
+      "_id": 27,
+      "profile_id": 11,
+      "plugin_id": "",
+      "param_id": "intent_output_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 28,
+      "profile_id": 11,
+      "plugin_id": "",
+      "param_id": "intent_delivery",
+      "param_value": "0"
+    },
+    {
+      "_id": 29,
+      "profile_id": 11,
+      "plugin_id": "",
+      "param_id": "intent_action",
+      "param_value": "com.symbol.msp.DECODE"
+    },
+    {
+      "_id": 30,
+      "profile_id": 11,
+      "plugin_id": "",
+      "param_id": "intent_category",
+      "param_value": "android.intent.category.DEFAULT"
+    }
+  ],
+  "applist": [
+    {
+      "_id": 26,
+      "profile_id": 11,
+      "activity": "com.symbol.msp.client.RDDecode",
+      "packagename": "com.symbol.msp"
+    }
+  ],
+  "plugin_input_msr": [],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 998,
+      "profile_id": 11,
+      "plugin_id": "",
+      "device_id": "",
+      "param_id": "scanner_input_enabled",
+      "param_value": "true",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 12. enable scanner input. enable plugin output keystroke. enable plugin output intent. include app(s) com.symbol.msp (*).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 16,
+      "profile_id": 12,
+      "plugin_id": "",
+      "param_id": "ime_output_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_process_bdf": [],
+  "plugin_output_intent": [
+    {
+      "_id": 31,
+      "profile_id": 12,
+      "plugin_id": "",
+      "param_id": "intent_output_enabled",
+      "param_value": "false"
+    }
+  ],
+  "applist": [
+    {
+      "_id": 27,
+      "profile_id": 12,
+      "activity": "*",
+      "packagename": "com.symbol.msp"
+    }
+  ],
+  "plugin_input_msr": [],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 999,
+      "profile_id": 12,
+      "plugin_id": "",
+      "device_id": "",
+      "param_id": "scanner_input_enabled",
+      "param_value": "false",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 13. enable scanner input. enable plugin output keystroke. enable plugin output intent. include app(s) com.symbol.msp (com.symbol.msp.client.UserAttributeDialog).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 17,
+      "profile_id": 13,
+      "plugin_id": "",
+      "param_id": "ime_output_enabled",
+      "param_value": "true"
+    }
+  ],
+  "plugin_process_bdf": [],
+  "plugin_output_intent": [
+    {
+      "_id": 32,
+      "profile_id": 13,
+      "plugin_id": "",
+      "param_id": "intent_output_enabled",
+      "param_value": "false"
+    }
+  ],
+  "applist": [
+    {
+      "_id": 28,
+      "profile_id": 13,
+      "activity": "com.symbol.msp.client.UserAttributeDialog",
+      "packagename": "com.symbol.msp"
+    }
+  ],
+  "plugin_input_msr": [],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 1000,
+      "profile_id": 13,
+      "plugin_id": "",
+      "device_id": "",
+      "param_id": "scanner_input_enabled",
+      "param_value": "true",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 16. enable scanner input. enable plugin output keystroke. enable plugin output intent with intent action com.symbol.mxmf.proxyframework.datacapture and intent category android.intent.category.DEFAULT. include app(s) com.zebra.devicemanager (com.zebra.devicemanager.provision.ProvisionActivity), com.zebra.devicemanager (com.zebra.devicemanager.provision.ProvisionActivity), com.zebra.devicemanager (com.zebra.devicemanager.provision.ProvisionActivity), com.google.android.setupwizard (*), com.zebra.devicemanager (com.zebra.devicemanager.provision.ProvisionActivity).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 28,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 30,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 39,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 42,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_process_bdf": [],
+  "plugin_output_intent": [
+    {
+      "_id": 42,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_output_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 43,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_action",
+      "param_value": "com.symbol.mxmf.proxyframework.datacapture"
+    },
+    {
+      "_id": 44,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_category",
+      "param_value": "android.intent.category.DEFAULT"
+    },
+    {
+      "_id": 45,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_delivery",
+      "param_value": "2"
+    },
+    {
+      "_id": 46,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_component_info",
+      "param_value": "{\"com.symbol.mxmf.proxyframework\":\"\",\"com.symbol.osx.osxprovisionservice\":\"\"}"
+    },
+    {
+      "_id": 52,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_output_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 53,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_action",
+      "param_value": "com.symbol.mxmf.proxyframework.datacapture"
+    },
+    {
+      "_id": 54,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_category",
+      "param_value": "android.intent.category.DEFAULT"
+    },
+    {
+      "_id": 55,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_delivery",
+      "param_value": "2"
+    },
+    {
+      "_id": 56,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_component_info",
+      "param_value": "{\"com.symbol.mxmf.proxyframework\":\"\",\"com.symbol.osx.osxprovisionservice\":\"\"}"
+    },
+    {
+      "_id": 73,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_output_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 74,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_action",
+      "param_value": "com.symbol.mxmf.proxyframework.datacapture"
+    },
+    {
+      "_id": 75,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_category",
+      "param_value": "android.intent.category.DEFAULT"
+    },
+    {
+      "_id": 76,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_delivery",
+      "param_value": "2"
+    },
+    {
+      "_id": 77,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_component_info",
+      "param_value": "{\"com.symbol.mxmf.proxyframework\":\"\",\"com.symbol.osx.osxprovisionservice\":\"\"}"
+    },
+    {
+      "_id": 82,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_output_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 83,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_action",
+      "param_value": "com.symbol.mxmf.proxyframework.datacapture"
+    },
+    {
+      "_id": 84,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_category",
+      "param_value": "android.intent.category.DEFAULT"
+    },
+    {
+      "_id": 85,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_delivery",
+      "param_value": "2"
+    },
+    {
+      "_id": 86,
+      "profile_id": 16,
+      "plugin_id": null,
+      "param_id": "intent_component_info",
+      "param_value": "{\"com.symbol.mxmf.proxyframework\":\"\",\"com.symbol.osx.osxprovisionservice\":\"\"}"
+    }
+  ],
+  "applist": [
+    {
+      "_id": 51,
+      "profile_id": 16,
+      "activity": "com.zebra.devicemanager.provision.ProvisionActivity",
+      "packagename": "com.zebra.devicemanager"
+    },
+    {
+      "_id": 57,
+      "profile_id": 16,
+      "activity": "com.zebra.devicemanager.provision.ProvisionActivity",
+      "packagename": "com.zebra.devicemanager"
+    },
+    {
+      "_id": 63,
+      "profile_id": 16,
+      "activity": "com.zebra.devicemanager.provision.ProvisionActivity",
+      "packagename": "com.zebra.devicemanager"
+    },
+    {
+      "_id": 65,
+      "profile_id": 16,
+      "activity": "*",
+      "packagename": "com.google.android.setupwizard"
+    },
+    {
+      "_id": 66,
+      "profile_id": 16,
+      "activity": "com.zebra.devicemanager.provision.ProvisionActivity",
+      "packagename": "com.zebra.devicemanager"
+    }
+  ],
+  "plugin_input_msr": [],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 1001,
+      "profile_id": 16,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "scanner_input_enabled",
+      "param_value": "true",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    },
+    {
+      "_id": 1002,
+      "profile_id": 16,
+      "plugin_id": null,
+      "device_id": "1",
+      "param_id": "auto_switch_to_default_on_event",
+      "param_value": "3",
+      "scanner_type": "INTERNAL_IMAGER",
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id unknown. include app(s) com.zebra.devicemanager (*).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [],
+  "plugin_process_bdf": [],
+  "plugin_output_intent": [],
+  "applist": [
+    {
+      "_id": 52,
+      "profile_id": 17,
+      "activity": "*",
+      "packagename": "com.zebra.devicemanager"
+    }
+  ],
+  "plugin_input_msr": [],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 18. enable plugin output keystroke. enable plugin output intent with intent action com.zebra.devicemanager.DecodeBarcode and intent category android.intent.category.DEFAULT. include app(s) com.zebra.devicemanager (com.zebra.devicemanager.stagenow.main.HomeScreen), com.zebra.devicemanager (com.zebra.devicemanager.decode.DecodeBarcode). enable serial input for device(s) 0, 1.<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 29,
+      "profile_id": 18,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_process_bdf": [],
+  "plugin_output_intent": [
+    {
+      "_id": 47,
+      "profile_id": 18,
+      "plugin_id": null,
+      "param_id": "intent_output_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 48,
+      "profile_id": 18,
+      "plugin_id": null,
+      "param_id": "intent_action",
+      "param_value": "com.zebra.devicemanager.DecodeBarcode"
+    },
+    {
+      "_id": 49,
+      "profile_id": 18,
+      "plugin_id": null,
+      "param_id": "intent_category",
+      "param_value": "android.intent.category.DEFAULT"
+    },
+    {
+      "_id": 50,
+      "profile_id": 18,
+      "plugin_id": null,
+      "param_id": "intent_delivery",
+      "param_value": "0"
+    },
+    {
+      "_id": 51,
+      "profile_id": 18,
+      "plugin_id": null,
+      "param_id": "intent_component_info",
+      "param_value": "{\"com.zebra.devicemanager\":\"\"}"
+    }
+  ],
+  "applist": [
+    {
+      "_id": 53,
+      "profile_id": 18,
+      "activity": "com.zebra.devicemanager.stagenow.main.HomeScreen",
+      "packagename": "com.zebra.devicemanager"
+    },
+    {
+      "_id": 54,
+      "profile_id": 18,
+      "activity": "com.zebra.devicemanager.decode.DecodeBarcode",
+      "packagename": "com.zebra.devicemanager"
+    }
+  ],
+  "plugin_input_msr": [],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [],
+  "plugin_input_serial": [
+    {
+      "_id": 1,
+      "profile_id": 18,
+      "plugin_id": null,
+      "device_id": "0",
+      "param_id": "serial_input_enabled_dev_ttyUSB0",
+      "param_value": "true",
+      "param_id_ex": "serial_input_enabled"
+    },
+    {
+      "_id": 2,
+      "profile_id": 18,
+      "plugin_id": null,
+      "device_id": "1",
+      "param_id": "serial_input_enabled_dev_ttyUSB1",
+      "param_value": "true",
+      "param_id_ex": "serial_input_enabled"
+    }
+  ],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 19. enable scanner input. include app(s) com.zebra.sample.myapplication (*).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [],
+  "plugin_process_bdf": [],
+  "plugin_output_intent": [],
+  "applist": [
+    {
+      "_id": 59,
+      "profile_id": 19,
+      "activity": "*",
+      "packagename": "com.zebra.sample.myapplication"
+    }
+  ],
+  "plugin_input_msr": [],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 1003,
+      "profile_id": 19,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "scanner_input_enabled",
+      "param_value": "false",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [],
+  "plugin_input_workflow": [
+    {
+      "_id": 1,
+      "profile_id": 19,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "workflow_input_enabled",
+      "param_value": "true"
+    },
+    {
+      "_id": 2,
+      "profile_id": 19,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "selected_workflow_name",
+      "param_value": "imager_frames_streaming"
+    },
+    {
+      "_id": 3,
+      "profile_id": 19,
+      "plugin_id": null,
+      "device_id": "imager_frames_streaming",
+      "param_id": "1|ImagerModule|imagecapture_mode",
+      "param_value": "[\"1\"]"
+    }
+  ],
+  "plugin_input_voice": []
+}<|im_end|>
+
+<|im_start|>user
+Create a DataWedge profile with profile_id 20. enable scanner input. enable plugin output keystroke. enable plugin output intent with intent action com.zebra.mdna.els.DATA and intent category android.intent.category.DEFAULT. include app(s) com.zebra.mdna.els (com.zebra.mdna.els.authentication.AuthenticationActivity), com.zebra.mdna.els (com.zebra.mdna.els.enrollment.LogoutActivity).<|im_end|>
+<|im_start|>assistant
+{
+  "plugin_output_keystroke": [
+    {
+      "_id": 40,
+      "profile_id": 20,
+      "plugin_id": null,
+      "param_id": "ime_output_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 41,
+      "profile_id": 20,
+      "plugin_id": null,
+      "param_id": "keystroke_output_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_process_bdf": [],
+  "plugin_output_intent": [
+    {
+      "_id": 78,
+      "profile_id": 20,
+      "plugin_id": null,
+      "param_id": "intent_category",
+      "param_value": "android.intent.category.DEFAULT"
+    },
+    {
+      "_id": 79,
+      "profile_id": 20,
+      "plugin_id": null,
+      "param_id": "intent_delivery",
+      "param_value": "2"
+    },
+    {
+      "_id": 80,
+      "profile_id": 20,
+      "plugin_id": null,
+      "param_id": "intent_action",
+      "param_value": "com.zebra.mdna.els.DATA"
+    },
+    {
+      "_id": 81,
+      "profile_id": 20,
+      "plugin_id": null,
+      "param_id": "intent_output_enabled",
+      "param_value": "true"
+    }
+  ],
+  "applist": [
+    {
+      "_id": 60,
+      "profile_id": 20,
+      "activity": "com.zebra.mdna.els.authentication.AuthenticationActivity",
+      "packagename": "com.zebra.mdna.els"
+    },
+    {
+      "_id": 61,
+      "profile_id": 20,
+      "activity": "com.zebra.mdna.els.enrollment.LogoutActivity",
+      "packagename": "com.zebra.mdna.els"
+    }
+  ],
+  "plugin_input_msr": [],
+  "plugin_process_adf": [],
+  "disabled_app_list": [],
+  "plugin_input_scanner": [
+    {
+      "_id": 1016,
+      "profile_id": 20,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "scanner_input_enabled",
+      "param_value": "true",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    },
+    {
+      "_id": 1017,
+      "profile_id": 20,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "scanner_selection",
+      "param_value": "auto",
+      "scanner_type": null,
+      "display_name": null,
+      "value_name": null
+    },
+    {
+      "_id": 1018,
+      "profile_id": 20,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "current-device-id",
+      "param_value": "1",
+      "scanner_type": "INTERNAL_IMAGER",
+      "display_name": null,
+      "value_name": null
+    }
+  ],
+  "plugin_input_serial": [],
+  "plugin_input_ssb": [],
+  "token_selection": [],
+  "gs1_non_udi_token_selection": [],
+  "plugin_output_ip": [],
+  "plugin_process_token": [],
+  "plugin_input_rfid": [
+    {
+      "_id": 1,
+      "profile_id": 20,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "rfid_input_enabled",
+      "param_value": "false"
+    },
+    {
+      "_id": 2,
+      "profile_id": 20,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "rfid_hardware_trigger_enabled",
+      "param_value": "true"
+    }
+  ],
+  "plugin_input_workflow": [
+    {
+      "_id": 4,
+      "profile_id": 20,
+      "plugin_id": null,
+      "device_id": null,
+      "param_id": "workflow_input_enabled",
+      "param_value": "false"
+    }
+  ],
+  "plugin_input_voice": []
+}<|im_end|>
+
+{{ if .Prompt }}<|im_start|>user
+
+{{ .Prompt }}<|im_end|>
+
+{{ end }}
+<|im_start|>assistant
+
+{{ .Response }}
+
+"""
+

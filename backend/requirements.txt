@@ -1,0 +1,19 @@
+# Core dependencies
+flask==3.0.0
+flask-cors==4.0.0
+
+# AI/NLP - LangChain + Ollama
+langchain-community>=0.2.0
+ollama>=0.1.6
+
+# Data processing
+pandas==2.1.4
+numpy==1.26.2
+
+# Database
+sqlite3  # Built-in with Python
+
+# Utilities
+python-dotenv==1.0.0
+requests==2.31.0
+pydantic==2.5.3

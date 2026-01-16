@@ -1,0 +1,20 @@
+User inputs:
+
+1. I need to create a DataWedge profile for my application. Application package name is com.zebra.myapp. I need to enabled Barcode scanning and Intent output. My Intent Action is com.zebra.myapp.intentaction and category is android.intent.DEFAULT. 
+
+profile name = demo7, scanner type = auto, intent delivery type - 0=Activity, barcode type = code128, scanner input enabled, no need of any additional output methods.
+
+2. Generate two profile for Datawedge, name Test1 and Test2
+Test1 : Associate the google chrome application with enabling the Free form ocr feature under Workflow Input
+Test2: Associate the Google Contacts application and enable the keystoke output plugin and enabling Key event delay to 200 ms
+
+3. Generate Test1 profile db
+Test1 : Associate the google chrome application with enabling the Free form ocr feature under Workflow Input.
+
+4. Create a new DataWedge profile for barcode scanning. Set up a profile for inventory app with specific barcode scanning settings. Generate a configuration file for a profile named 'InventoryManagement'. Add a barcode input source to my DataWedge profile. Enable the camera as the input source for scanning in my profile.
+
+5. Create a profile specifically for the app SalesTracker. Bind the profile to the app package name 'com.example.app'.Set up a profile for my app that only scans QR Codes and outputs data via intents.
+
+6. Create a profile for a warehouse picking app that scans QR Codes and outputs data as keystrokes.
+
+7.Set up the profile to activate when my app 'OrderProcessor' is opened

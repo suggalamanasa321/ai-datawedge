@@ -1,0 +1,259 @@
+{
+  "profile_meta": {
+    "PROFILE_NAME": {
+      "type": "string",
+      "required": true,
+      "description": "Name of the DataWedge profile"
+    },
+    "PROFILE_ENABLED": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable the profile"
+    },
+    "CONFIG_MODE": {
+      "type": "string",
+      "options": ["CREATE_IF_NOT_EXIST", "OVERWRITE", "UPDATE"],
+      "default": "CREATE_IF_NOT_EXIST",
+      "description": "Configuration mode for the profile"
+    }
+  },
+  "plugins": {
+    "BARCODE": {
+      "description": "Barcode scanner input plugin",
+      "parameters": {
+        "scanner_input_enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable scanner input"
+        },
+        "scanner_selection": {
+          "type": "string",
+          "options": ["auto", "0", "1", "2"],
+          "default": "auto",
+          "description": "Scanner selection by index"
+        },
+        "scanner_selection_by_identifier": {
+          "type": "string",
+          "options": [
+            "AUTO",
+            "INTERNAL_IMAGER",
+            "INTERNAL_LASER",
+            "INTERNAL_CAMERA",
+            "SERIAL_SSI",
+            "BLUETOOTH_SSI",
+            "BLUETOOTH_RS6000",
+            "BLUETOOTH_DS2278",
+            "BLUETOOTH_DS3678",
+            "BLUETOOTH_DS8178",
+            "BLUETOOTH_LI3678",
+            "USB_SSI_DS3608"
+          ],
+          "description": "Scanner selection by friendly identifier"
+        },
+        "decoder_code39": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Code 39 decoder"
+        },
+        "decoder_code128": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Code 128 decoder"
+        },
+        "decoder_ean13": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable EAN-13 decoder"
+        },
+        "decoder_qrcode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable QR Code decoder"
+        }
+      }
+    },
+    "INTENT": {
+      "description": "Intent output plugin",
+      "parameters": {
+        "intent_output_enabled": {
+          "type": "boolean",
+          "required": true,
+          "default": true,
+          "description": "Enable intent output"
+        },
+        "intent_action": {
+          "type": "string",
+          "required": true,
+          "description": "Action string for the intent"
+        },
+        "intent_category": {
+          "type": "string",
+          "default": "android.intent.category.DEFAULT",
+          "description": "Category for the intent"
+        },
+        "intent_delivery": {
+          "type": "integer",
+          "options": [0, 1, 2, 3],
+          "default": 2,
+          "description": "Intent delivery method",
+          "option_labels": {
+            "0": "Start Activity",
+            "1": "Start Service",
+            "2": "Broadcast",
+            "3": "Start Foreground Service"
+          }
+        }
+      }
+    },
+    "KEYSTROKE": {
+      "description": "Keystroke output plugin",
+      "parameters": {
+        "keystroke_output_enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable keystroke output"
+        },
+        "keystroke_action_char": {
+          "type": "string",
+          "options": ["NONE", "TAB", "LF", "CR"],
+          "default": "NONE",
+          "description": "Action character to append"
+        },
+        "keystroke_character_delay": {
+          "type": "integer",
+          "range": [0, 1000],
+          "default": 0,
+          "description": "Delay between characters in milliseconds"
+        }
+      }
+    },
+    "IP": {
+      "description": "IP output plugin",
+      "parameters": {
+        "ip_output_enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable IP output"
+        },
+        "ip_output_protocol": {
+          "type": "string",
+          "options": ["TCP", "UDP"],
+          "default": "TCP",
+          "description": "Network protocol to use"
+        },
+        "ip_output_address": {
+          "type": "string",
+          "format": "ip_address",
+          "required": true,
+          "description": "Target IP address"
+        },
+        "ip_output_port": {
+          "type": "integer",
+          "range": [1, 65535],
+          "required": true,
+          "description": "Target port number"
+        }
+      }
+    },
+    "BDF": {
+      "description": "Basic Data Formatting processing plugin",
+      "parameters": {
+        "bdf_enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable basic data formatting"
+        },
+        "bdf_prefix": {
+          "type": "string",
+          "description": "String to prepend to data"
+        },
+        "bdf_suffix": {
+          "type": "string",
+          "description": "String to append to data"
+        },
+        "bdf_send_data": {
+          "type": "boolean",
+          "default": true,
+          "description": "Send the data"
+        },
+        "bdf_send_enter": {
+          "type": "boolean",
+          "default": false,
+          "description": "Send Enter after data"
+        },
+        "bdf_send_tab": {
+          "type": "boolean",
+          "default": false,
+          "description": "Send Tab after data"
+        }
+      }
+    },
+    "RFID": {
+      "description": "RFID input plugin",
+      "parameters": {
+        "rfid_input_enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable RFID input"
+        },
+        "rfid_beeper_enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable beeper on successful read"
+        },
+        "rfid_antenna_transmit_power": {
+          "type": "integer",
+          "range": [5, 30],
+          "default": 30,
+          "description": "Antenna transmit power level"
+        }
+      }
+    },
+    "MSR": {
+      "description": "Magnetic Stripe Reader input plugin",
+      "parameters": {
+        "msr_input_enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable MSR input"
+        }
+      }
+    },
+    "SERIAL": {
+      "description": "Serial input plugin",
+      "parameters": {
+        "serial_port_id": {
+          "type": "integer",
+          "required": true,
+          "description": "Serial port index"
+        },
+        "serial_input_enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable serial input"
+        },
+        "serial_baudrate": {
+          "type": "integer",
+          "options": [300, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600],
+          "default": 9600,
+          "description": "Baud rate for serial communication"
+        }
+      }
+    }
+  },
+  "app_association": {
+    "PACKAGE_NAME": {
+      "type": "string",
+      "required": true,
+      "description": "Package name of the associated app (use * for all apps)"
+    },
+    "ACTIVITY_LIST": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": ["*"],
+      "description": "List of activities (use * for all activities)"
+    }
+  }
+}

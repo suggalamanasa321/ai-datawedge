@@ -1,0 +1,34 @@
+{
+  "PROFILE_NAME": "demo17",
+  "PROFILE_ENABLED": true,
+  "CONFIG_MODE": "CREATE_IF_NOT_EXIST",
+  "PLUGIN_CONFIG": {
+    "PLUGIN_NAME": "BARCODE",
+    "PARAM_LIST": {
+      "scanner_input_enabled": true,
+      "scanner_selection": "auto",
+      "decoder_code39": "false",
+      "decoder_code128": "true",
+      "decoder_ean13": "false",
+      "decoder_upca": "false",
+      "decoder_qrcode": "false",
+      "decoder_pdf417": "false"
+    },
+    "INTENT": {
+      "PLUGIN_NAME": "INTENT",
+      "RESET_CONFIG": "false",
+      "intent_output_enabled": true,
+      "intent_action": "com.zebra.myapp.intentaction",
+      "intent_category": "android.intent.category.DEFAULT",
+      "intent_delivery": "0"
+    }
+  },
+  "APP_LIST": [
+    {
+      "PACKAGE_NAME": "com.zebra.myapp",
+      "ACTIVITY_LIST": [
+        "*"
+      ]
+    }
+  ]
+}
