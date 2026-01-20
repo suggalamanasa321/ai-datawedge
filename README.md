@@ -113,7 +113,12 @@ Automation/
    The server will start on http://localhost:5000
 
 3. **Open the web interface**
-   - Open `frontend/index.html` in a web browser
+   ```powershell
+   python frontend/start index.html
+   ```
+   The frontend will start running on your default web browser.
+   Or
+   - Or Open `frontend/index.html` in a web browser
    - Or access http://localhost:5000 directly
 
 ## Usage Example
